@@ -1,0 +1,156 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - var(--header-height) - 40px);
+    /* Adjust based on layout */
+    gap: var(--gap-md);
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-md);
+    border-bottom: none;
+    padding-bottom: var(--gap-md);
+}
+
+.headerLeft {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-md);
+}
+
+.backLink {
+    color: var(--muted);
+    transition: color 0.2s;
+}
+
+.backLink:hover {
+    color: var(--foreground);
+}
+
+.title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.clientName {
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+
+.stageSelector {
+    display: none;
+}
+
+.stepperContainer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    background: transparent;
+    border-radius: 0;
+    border: none;
+    margin-bottom: var(--gap-md);
+    position: relative;
+    overflow-x: auto;
+}
+
+.stepItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 2;
+    cursor: pointer;
+    flex: 1;
+    min-width: 120px;
+}
+
+.stepCircle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #121212;
+    /* Dark background to cover line */
+    border: 2px solid var(--surface-active);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-weight: 600;
+    transition: all 0.3s ease;
+    z-index: 2;
+    /* Ensure circle is above line */
+}
+
+.stepLabel {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition: all 0.3s ease;
+    text-align: center;
+    margin-top: 4px;
+}
+
+.stepItem:hover .stepCircle {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.stepItem:hover .stepLabel {
+    color: var(--foreground);
+}
+
+.stepItem.active .stepCircle {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: #000000;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.stepItem.active .stepLabel {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.stepItem.completed .stepCircle {
+    background: #121212;
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+.stepItem:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    width: 100%;
+    height: 1px;
+    background: #333;
+    z-index: -1;
+    transform: translateY(-50%);
+}
+
+.stepItem.completed:not(:last-child)::after {
+    background: #ffffff;
+}
+
+.content {
+    flex: 1;
+    overflow-y: auto;
+    background: transparent;
+    border-radius: var(--radius-lg);
+    border: none;
+    padding: 0;
+}
+
+.loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--muted);
+}
