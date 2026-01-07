@@ -59,8 +59,9 @@ export interface ProjectData {
                 x: number;
                 y: number;
             }[];
-            hmw: string[];
-            successCriteria: string[];
+            hmw: { id: string; insightId: string; question: string }[];
+            successCriteria: { id: string; problemId: string; solution: string; impact: string }[];
+            competitors: { id: string; name: string; logo?: string; analysis: string }[];
             impactEffortMatrix: {
                 id: string;
                 problem: string;
@@ -73,7 +74,7 @@ export interface ProjectData {
         };
         ideate: {
             warmUpIdeas: string[];
-            groupedIdeas: { id: string; groupName: string; ideas: string[] }[];
+            groupedIdeas: { id: string; groupName: string; color?: string; ideas: string[] }[];
             selectedIdeas: {
                 id: string;
                 idea: string;
@@ -174,8 +175,15 @@ const INITIAL_PROJECTS: ProjectData[] = [
                 findings: [
                     { id: "f1", content: "Login obrigatório antes de ver frete", type: "barrier", color: "#ef5350", x: 50, y: 50 }
                 ],
-                hmw: ["Como podemos agilizar o login?", "Como podemos mostrar o frete antes?"],
-                successCriteria: ["Aumentar conversão em 10%", "Reduzir tempo de checkout em 30s"],
+                hmw: [
+                    { id: "h1", insightId: "f1", question: "Como podemos agilizar o login?" },
+                    { id: "h2", insightId: "f1", question: "Como podemos mostrar o frete antes?" }
+                ],
+                successCriteria: [
+                    { id: "s1", problemId: "f1", solution: "Checkout express", impact: "High conversion" },
+                    { id: "s2", problemId: "f1", solution: "Guest checkout", impact: "Cleaner UX" }
+                ],
+                competitors: [],
                 impactEffortMatrix: [],
                 problemStatement: "O checkout atual tem 5 passos, causando 40% de desistência.",
                 valueProposition: "Checkout em uma página (One-page checkout)."
@@ -243,6 +251,7 @@ export function ProjectsProvider({ children }: { children: React.ReactNode }) {
                     findings: [],
                     hmw: [],
                     successCriteria: [],
+                    competitors: [],
                     impactEffortMatrix: [],
                     problemStatement: "",
                     valueProposition: ""
